@@ -105,14 +105,31 @@ ul {
 #main-header a {
   text-decoration: none;
   color: #c6a8f5;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
+  padding: 0.25rem;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    top: calc(100% + 4px);
+    left: 0;
+  }
 }
 
 #main-header a:hover,
 #main-header a:active,
 #main-header a.active {
-  border-color: #c6a8f5;
+  &::after {
+    background-color: #c6a8f5;
+  }
+}
+
+#main-header a.booked {
+  background-color: #c6a8f5;
+  color: #0a0218;
+  border-radius: 5px;
 }
 
 #home-page {
@@ -222,6 +239,10 @@ ul {
 .session-item .session-data p {
   color: #eae3f6;
   font-size: 1rem;
+
+  & span {
+    font-weight: 900;
+  }
 }
 
 .session-item .session-data .actions {
