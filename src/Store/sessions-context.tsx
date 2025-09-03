@@ -1,5 +1,4 @@
-import { createContext, useContext, useReducer, type ReactNode, type FC } from "react";
-// import { type Session } from "../Utilities/types";
+import { createContext, useReducer, type ReactNode, type FC } from "react";
 
 export type Session = {
   id: string;
@@ -20,17 +19,7 @@ type SessionContextValue = BookingsState & {
   cancelSession: (id: string) => void;
 };
 
-const SessionsContext = createContext<SessionContextValue | null>(null);
-
-export const useSessionsContext = () => {
-  const context = useContext(SessionsContext);
-  if (!context) {
-    throw new Error("useSessionsContext must be used within a context provider.");
-  }
-  console.log('USE SESSION CONTEXT CALLED: CURRENT CONTEXT',context);
-  
-  return context;
-};
+export const SessionsContext = createContext<SessionContextValue | null>(null);
 
 type BookSession = { type: "BOOK_SESSION"; session: Session };
 type CancelSession = { type: "CANCEL_SESSION"; sessionId: string };
@@ -41,9 +30,7 @@ const sessionsReducer = (state: BookingsState, action: Action): BookingsState =>
   if (action.type === "BOOK_SESSION") {
      if(state.booked.some((session) => session.id === action.session.id)) {
       return state;
-     }
-     console.log('reducer', action);
-     
+     }     
      return {booked: state.booked.concat(action.session)};
   }
 
@@ -56,17 +43,14 @@ const sessionsReducer = (state: BookingsState, action: Action): BookingsState =>
   return state;
 };
 
-
 type SessionsContextProviderProps = {
   children: ReactNode;
 };
 
-
-
 const SessionsContextProvider: FC<SessionsContextProviderProps> = ({ children }) => {
   const [sessionsState, dispatch] = useReducer(sessionsReducer, {
-  booked: [],
-});
+    booked: [],
+  });
 
   const bookSession = (session: Session) => dispatch({ type: "BOOK_SESSION", session: session });
   const cancelSession = (id: Session["id"]) => dispatch({ type: "CANCEL_SESSION",  sessionId: id});
