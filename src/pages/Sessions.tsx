@@ -13,7 +13,7 @@ export default function SessionsPage() {
         </p>
       </header>
       {SESSIONS && 
-        <SessionList sessions={SESSIONS} />
+        <SessionList isBooked='default' sessions={SESSIONS} />
       }
     </main>
   );
