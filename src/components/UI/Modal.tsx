@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import  Input from './Input';
 import { type Session } from '../../Utilities/types';
-import { useSessionsContext } from '../../Store/sessions-context';
+import { useSessionsContext } from '../../Hooks/sessions-provider';
 import { seedGenerator } from '../../Utilities/SeedGenerator';
 type ModalProps = {
   onClose: () => void;
@@ -72,7 +72,6 @@ const Modal: FC<ModalProps> = ({ onClose, isOpen, session }) => {
         <button
         className='button'
           onClick={() => {
-                console.log('[Modal] booking session', session.id, session); 
             bookSession(session);
             dialogRef.current?.close();
             onClose();
